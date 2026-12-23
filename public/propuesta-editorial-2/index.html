@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Gloock&family=Schibsted+Grotesk:wght@400..700&display=swap">
 <link rel="preload" as="image" href="img/cruda.webp">
 <link rel="stylesheet" href="estilo.css">
+<script>if(!matchMedia("(prefers-reduced-motion:reduce)").matches&&/^(#inicio)?$/.test(location.hash))document.documentElement.classList.add("abre")</script>
 </head>
 <body>
 <header class="top"><div class="w"><a href="#inicio"><img src="img/logo.png" width="560" height="434" alt="Holy Moly, ir al inicio"></a>
@@ -20,13 +21,13 @@
 
 <main>
 <div data-v="inicio" data-t="Inicio">
-<section class="hero" id="hero" data-e="cruda"><h1 class="oc" tabindex="-1">Cruda realidad, sagrada solución</h1><div class="fo"><i></i></div>
+<div class="pista" id="pista"><section class="hero" id="hero" data-e="cruda"><h1 class="oc" tabindex="-1">Cruda realidad, sagrada solución</h1><div class="fo"><i></i><canvas id="luz" aria-hidden="true"></canvas></div>
 <div class="pal p1" aria-hidden="true" data-p="cruda|sagrada"></div>
 <div class="bola" id="bola"><img src="img/cruda.webp" width="1080" height="1200" alt="Bola disco con lentes blancos y una bolsa de hielo en la cabeza" fetchpriority="high"><canvas aria-hidden="true"></canvas></div>
 <div class="pal p2" aria-hidden="true" data-p="realidad|solución"></div>
-<div class="pie"><div class="w"><p><b class="so">Sagrada solución: </b>electrolitos, vitaminas y aminoácidos en polvo.</p><div class="acc"><a class="btn" href="#tienda">Comprar desde $336</a><button class="lk" type="button" id="vuelta">Dale la vuelta</button></div></div></div></section>
+<div class="pie"><div class="w"><p><b class="so">Sagrada solución: </b>electrolitos, vitaminas y aminoácidos en polvo.</p><div class="acc"><a class="btn" href="#tienda">Comprar desde $336</a><button class="lk" type="button" id="vuelta">Dale la vuelta</button></div></div></div></section></div>
 <section class="aire"><div class="w"><h2 class="t2">Elige tu sabor</h2><div class="ps" id="tres"></div><p class="otra">¿No te decides? <a class="lk" href="#producto-arma">Arma tu caja</a></p></div></section>
-<section class="va"><div class="w"><div class="tx"><h2 class="t2">Agua fría, un sobre, mucho hielo</h2><p class="ent">Para después de la fiesta, el ejercicio o el calor.</p><a class="lk" href="#que-es">Ver qué contiene</a></div><img src="img/vaso.webp" alt="Vaso de Holy Moly naranja con hielos y un sobre" loading="lazy"></div></section>
+<section class="va" id="va" data-p="3"><div class="w"><div class="tx"><h2 class="t2"><span>Agua fría,</span> <span>un sobre,</span> <span>mucho hielo</span></h2><p class="ent">Para después de la fiesta, el ejercicio o el calor.</p><a class="lk" href="#que-es">Ver qué contiene</a></div><div class="vs"><img src="img/vaso-final.webp" alt="Vaso de Holy Moly naranja con hielos y un sobre" loading="lazy"><canvas aria-hidden="true"></canvas></div></div></section>
 <section class="aire"><div class="w voz"><figure><blockquote>Probé otras opciones más económicas y no se comparan con Holy Moly.</blockquote><figcaption>Flavio</figcaption></figure></div></section>
 </div>
 
@@ -40,7 +41,7 @@
 <fieldset id="f-arma"><legend id="cuenta" aria-live="polite"></legend><div class="ran" id="ran"></div><p style="margin-top:10px">Toca un sobre para cambiarle el sabor.</p></fieldset>
 <fieldset><legend class="oc">Elige</legend><div class="ops" id="ops"></div></fieldset>
 <div class="cif" id="p-p"></div><div class="com"><div class="st" role="group" aria-label="Cantidad"><button type="button" id="cm" aria-label="Quitar uno">−</button><output id="c">1</output><button type="button" id="cp" aria-label="Agregar uno">+</button></div><button class="btn" id="p-b">Agregar</button></div></form></section>
-<section class="aire"><div class="w"><h2 class="oc">Qué trae cada sobre</h2><dl class="num"><div><dt>vitaminas</dt><dd>9</dd></div><div><dt>minerales</dt><dd>8</dd></div><div><dt>aminoácidos</dt><dd>3</dd></div><div><dt>azúcar</dt><dd>0</dd></div></dl></div></section>
+<section class="aire"><div class="w"><h2 class="oc">Qué trae cada sobre</h2><dl class="num"><div><dt>vitaminas</dt><dd data-cuenta="9">9</dd></div><div><dt>minerales</dt><dd data-cuenta="8">8</dd></div><div><dt>aminoácidos</dt><dd data-cuenta="3">3</dd></div><div><dt>azúcar</dt><dd data-cuenta="0">0</dd></div></dl></div></section>
 <section class="aire sin"><div class="w g3"><h2 class="t2">Antes de pedir</h2><div id="faq3"></div></div></section></div>
 
 <div data-v="que-es" data-t="Qué es" hidden>
@@ -55,7 +56,7 @@
 <div data-v="nota" hidden><article id="nota"></article></div>
 </main>
 
-<footer class="foot"><div class="w"><div class="tx"><h2 class="t1">Nos vemos <br>el <span class="mg">domingo</span></h2><p>¿Dudas antes de comprar? Te respondemos por WhatsApp.</p><a class="btn" href="https://wa.me/525596314008">Escribir por WhatsApp</a><ul><li><a class="lk" href="mailto:contacto@holyremedies.com.mx">contacto@holyremedies.com.mx</a></li><li><a class="lk" href="https://www.instagram.com/holyremediesmx">Instagram</a></li><li><a class="lk" href="https://www.facebook.com/holyremediesmx">Facebook</a></li></ul><p class="leg">Propuesta visual. Los empaques son modelos 3D provisionales, en espera de las fotos reales.</p></div><img class="bo" src="img/santa.webp" alt="" loading="lazy" width="1080" height="1200"></div></footer>
+<footer class="foot"><div class="w"><div class="tx"><h2 class="t1">Nos vemos <br>el <span class="mg">domingo</span></h2><p>¿Dudas antes de comprar? Te respondemos por WhatsApp.</p><a class="btn" href="https://wa.me/525596314008">Escribir por WhatsApp</a><ul><li><a class="lk" href="mailto:contacto@holyremedies.com.mx">contacto@holyremedies.com.mx</a></li><li><a class="lk" href="https://www.instagram.com/holyremediesmx">Instagram</a></li><li><a class="lk" href="https://www.facebook.com/holyremediesmx">Facebook</a></li></ul><p class="leg">Propuesta visual. Los sobres recrean el empaque real; el diseño de la caja es provisional.</p></div><span class="sq bo" data-s="giro"><img src="img/santa.webp" alt="" loading="lazy" width="1080" height="1200"><canvas aria-hidden="true"></canvas></span></div></footer>
 <dialog id="dlg" closedby="any" aria-labelledby="dt"><div><div class="tic"><header><h2 id="dt">Tu cuenta</h2><button class="lk" type="button" id="cerrar">Cerrar</button></header><div id="items"></div></div></div></dialog>
 <script src="contenido.js"></script><script src="app.js"></script>
 </body>

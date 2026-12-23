@@ -1,0 +1,1 @@
+const{chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:4400,height:2600}});await p.goto('file://'+process.cwd()+'/tex.html');await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(600);for(const i of['t_n','t_l','b_n','b_l'])await p.locator('#'+i).screenshot({path:i+'.png'});await b.close()})()

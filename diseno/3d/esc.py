@@ -40,12 +40,12 @@ for e in esc:
     if e=='mix':
         R(1200,1050);luces()
         for i in range(6):
-            s=sobre('nl'[i%2],i+1);a=(i-2.5)*13;s.rotation_euler=(rad(-4+3*(i%3)),rad(a),rad(-10+5*(i%3)));x=(i-2.5);s.location=(x*.62,.35*(i%2)-.05*i,-abs(x)*.16)
-        cam((0,-15,.3),(0,0,0),92);render(D+'o_mix.png')
+            s=sobre('nl'[i%2],i+1);a=(i-2.5)*11.5;s.rotation_euler=(rad(-4+3*(i%3)),rad(a),rad(-10+5*(i%3)));s.scale=(.98,)*3;x=(i-2.5);s.location=(x*.80,.30*(i%2)-.05*i,-abs(x)*.16)
+        cam((0,-15,.3),(0,0,0),82);render(D+'o_mix.png')
     if e=='vaso':
         R(900,1200);luces();vasito((0,0,-1.75),3.3,.78,1.05,'#ff7a1a',.80)
         for l,r in(((-.28,-.3,1.0),(.4,.3,.2)),((.34,-.18,1.12),(.2,.6,.9)),((.02,.3,1.32),(.7,.2,.4)),((-.36,.1,1.42),(.3,.9,.1)),((.3,-.42,.62),(.5,.1,.7))):cubo(l,r,.56)
-        s=sobre('n',4);s.scale=(.78,)*3;s.rotation_euler=(rad(4),rad(24),rad(-12));s.location=(1.0,.35,1.15);cam((0,-14,1.9),(0.1,0,.12),92);render(D+'o_vaso.png')
+        s=sobre('n',4);s.scale=(.9,)*3;s.rotation_euler=(rad(4),rad(24),rad(-12));s.location=(1.0,.35,1.15);cam((0,-14,1.9),(0.1,0,.12),92);render(D+'o_vaso.png')
     if e=='hielo':
         R(1000,700);luces();cubo((-.75,0,0),(.4,.3,.5),1.1);cubo((.55,.2,-.05),(.2,.7,.2),1.15);cubo((.0,-.2,.75),(.6,.2,.9),.95);cam((0,-12,1.6),(0,0,.25),95);render(D+'o_hielo.png')
     if e=='tragos':
@@ -67,7 +67,7 @@ for e in esc:
             else:
                 bpy.ops.mesh.primitive_cube_add(size=[0,.22,.26,.13][k],location=loc);o=bpy.context.object;b=o.modifiers.new('b','BEVEL');b.width=.035;b.segments=3;o.data.materials.append(mm[k])
             o.rotation_euler=(rn.random()*3,rn.random()*3,rn.random()*3)
-        h=halo();h.location=(0,0,2.42);h.rotation_euler=(rad(18),rad(-8),0);h.scale=(1.05,)*3;cam((-2.2,-13,2.4),(0,0,1.12),88);render(D+'o_taco.png')
+        cam((-2.2,-13,2.4),(0,0,1.12),88);render(D+'o_taco.png')
     if e in('agua','mezcla'):
         R(700,1000);luces();vasito((0,0,-1.75),3.3,.78,1.05,'#a9e4ff' if e=='agua' else '#ff7a1a',.80)
         if e=='mezcla':

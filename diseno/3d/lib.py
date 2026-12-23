@@ -60,7 +60,7 @@ def render(p):
 # ---- objetos (cámara mira hacia +Y, Z arriba) ----
 def sobre(k,seed=1):
     m=mat('s'+k,rough=.27,img=D+f't_{k}.png',coat=.25);m.node_tree.nodes['Principled BSDF'].inputs['Metallic'].default_value=.18
-    H=3.57;W=1.0
+    H=3.05;W=1.0
     def sf(sg):
         def fn(u,v):
             x=u*2-1;z=(v-.5)*H;e=min(v,1-v);cr=.045
@@ -68,6 +68,7 @@ def sobre(k,seed=1):
             wd=W/2*(1-.055*env);th=.235*env*max(0,1-abs(x)**2.4)**.62
             y=th*sg
             if e<cr:y+=.012*math.sin(e*H*2*pi/.032)*sg*.5
+            if e==0:z+=(1 if v>.5 else -1)*.028*(1-abs((u*14)%1*2-1))
             k1=math.exp(-((e-cr)/.10)**2) if e>=cr else 0
             n=noise.noise(Vector((x*3.2+seed*7,z*.55,sg*3+seed)));n2=noise.noise(Vector((x*6+seed*3,z*1.6+2,seed)))
             y+=sg*(k1*.10*n*(1-abs(x)**6)+env*.022*n2*(1-abs(x)**4))
@@ -78,7 +79,7 @@ def sobre(k,seed=1):
     for f in b.data.polygons:f.flip()
     return parent([a,b],'sobre')
 def caja(k,n=5):
-    m=mat('bx',rough=.38,img=D+f'b_{k}.png',coat=.15);c='#ff5a2b' if k=='n' else '#e6f01e';side=mat('bs',c,rough=.42,coat=.1);ins=mat('bi','#4b0a14',rough=.6);W,H,Hb,Dp,t=2.9,2.9,3.5,1.25,.045;o=[]
+    m=mat('bx',rough=.38,img=D+f'b_{k}.png',coat=.15);c='#f8a71f' if k=='n' else '#e2e312';side=mat('bs',c,rough=.42,coat=.1);ins=mat('bi','#4b0a14',rough=.6);W,H,Hb,Dp,t=2.9,2.9,3.5,1.25,.045;o=[]
     def slab(p,m2,uv=None):
         o1=mesh('sl',p,[(0,1,2,3)],m2,uv,False);md=o1.modifiers.new('s','SOLIDIFY');md.thickness=t;md.offset=0;b=o1.modifiers.new('b','BEVEL');b.width=.018;b.segments=3;o.append(o1)
     x,y=W/2,Dp/2
@@ -87,7 +88,7 @@ def caja(k,n=5):
     for s in(-1,1):slab([(s*x,-y,0),(s*x,y,0),(s*x,y,Hb),(s*x,-y,H)],side)
     slab([(-x,-y,0),(x,-y,0),(x,y,0),(-x,y,0)],side)
     for i in range(n):
-        s=sobre(k,i+2);s.scale=(.5,.5,.5) if 0 else(.52,.52,.9);s.location=(-1.14+i*(2.28/(n-1)),-.12+.2*(i%2),2.35+.16*((i*7)%3)/2);s.rotation_euler=(math.radians(-3+5*(i%2)),math.radians([-4,2,-1,3,5][i%5]),math.radians([6,-8,3,-5,8][i%5]));o.append(s)
+        s=sobre(k,i+2);s.scale=(.6,.6,.6);s.location=(-1.10+i*(2.2/(n-1)),-.14+.24*(i%2),3.0+.16*((i*7)%3)/2);s.rotation_euler=(math.radians(-3+5*(i%2)),math.radians([-4,2,-1,3,5][i%5]),math.radians([6,-8,3,-5,8][i%5]));o.append(s)
     return parent(o,'caja')
 def disco(caidas=0,seed=3,lentes=True):
     rnd=random.Random(seed);mr=mat('mir','#f4f0ff',rough=.035,metal=1);dk=mat('dk','#5b4a63',rough=.5,metal=.6);o=[];V=[];F=[];n=26
