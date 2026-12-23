@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Holy Moly dirección editorial</title>
+<meta name="claude:search" content="Tercera propuesta visual de tienda en línea para Holy Moly, un suplemento en polvo, con estilo editorial divertido: un muro de carteles de colores, letras gigantes y objetos 3D. Una bola disco con cruda gira y termina con aureola. Incluye inicio, tienda, producto, qué es Holy Moly, blog y carrito de muestra. También: maqueta de ecommerce tipo revista.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Gloock&family=Imperial+Script&family=Schibsted+Grotesk:wght@400..700&family=Sofia+Sans+Extra+Condensed:wght@600..900&display=swap">
+<link rel="preload" as="image" href="img/cruda.webp">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="top"><div class="w"><a href="#inicio"><img src="img/logo.png" width="560" height="434" alt="Holy Moly, ir al inicio"></a>
+<nav aria-label="Principal"><a href="#tienda" data-r="tienda">Tienda</a><a href="#que-es" data-r="que-es">Qué es</a><a href="#blog" data-r="blog">Blog</a></nav>
+<button class="car" id="abrir" type="button">Carrito <b id="n">0</b></button><button class="menu" id="abre-nav" type="button">Menú</button></div></header>
+<dialog id="nav" aria-label="Menú"><div><a class="gr" href="#inicio" style="--i:0;background:var(--lila)"><img src="img/santa.webp" alt="">inicio</a><a class="tm" href="#tienda" style="--i:1;background:var(--vino);color:var(--acido);font-size:15vw"><img src="img/cl.webp" alt="">tienda</a><a class="cu" href="#que-es" style="--i:2;background:var(--coral);font-size:12vw"><img src="img/hielo.webp" alt="">Qué es</a><a class="gr" href="#blog" style="--i:3;background:var(--rosa)"><img src="img/taco.webp" alt="">blog</a><button type="button" id="cierra-nav">Cerrar</button></div></dialog>
+
+<main>
+<div data-v="inicio" data-campo="#d9c2fa">
+<section class="hero" id="hero" data-e="cruda"><h1 class="oc" tabindex="-1">Cruda realidad, sagrada solución</h1><div class="fo"><i></i></div>
+<div class="pal p1" aria-hidden="true" data-p="cruda|sagrada"></div>
+<div class="bola" id="bola"><img src="img/cruda.webp" width="1080" height="1200" alt="Bola disco con lentes blancos y una bolsa de hielo en la cabeza" fetchpriority="high"><canvas aria-hidden="true"></canvas></div>
+<div class="pal p2" aria-hidden="true" data-p="realidad|solución"></div>
+<div class="pie"><div class="w"><p>Electrolitos, vitaminas y aminoácidos en polvo. Se disuelven en agua fría con mucho hielo.</p><div class="acc"><button class="vta" type="button" id="vuelta">Dale la vuelta</button><a class="btn" href="#tienda">Comprar desde $336</a></div></div></div></section>
+<section style="padding-top:var(--g)"><div class="w muro" id="muro"></div></section>
+</div>
+
+<div data-v="tienda" data-campo="#e6f01e" hidden>
+<section class="cab"><div class="w"><h1 class="gr tapa" tabindex="-1"><span class="entra" style="display:block">la tienda</span></h1><p>Cuatro formas de tener Holy Moly en casa. El envío va por nuestra cuenta.</p></div></section>
+<section><div class="w ana" id="ana"></div></section>
+<section class="cua aire" style="margin-top:var(--aire)"><div class="w g2"><div><h2 class="cu"><label for="gente-n">Somos <output id="g-n">8</output> en la fiesta</label></h2><input type="range" id="gente-n" min="1" max="40" value="8"><p>Un sobre por persona. Movemos la cuenta a lo que menos cueste.</p></div><div class="tic" id="g-r" aria-live="polite"></div></div></section>
+</div>
+
+<div data-v="producto" data-campo="#ffffff" hidden><section class="pdp"><div class="pos" id="pos"></div><form id="fp"><a class="lk" href="#tienda">← Tienda</a><h1 class="cu" id="p-t" tabindex="-1"></h1><p id="p-d"></p>
+<fieldset><legend>Elige</legend><div class="ops" id="ops"></div></fieldset>
+<fieldset id="f-arma"><legend id="cuenta" aria-live="polite"></legend><div class="ran" id="ran"></div><div class="ops" style="margin-top:10px"><button class="lk" type="button" data-ll="nnnnnnnnnn">Todo naranja</button><button class="lk" type="button" data-ll="llllllllll">Todo limón</button><button class="lk" type="button" data-ll="nnnnnlllll">Mitad y mitad</button></div></fieldset>
+<div class="cif" id="p-p"></div><div class="com"><div class="st" role="group" aria-label="Cantidad"><button type="button" id="cm" aria-label="Quitar uno">−</button><output id="c">1</output><button type="button" id="cp" aria-label="Agregar uno">+</button></div><button class="btn">Agregar al carrito</button></div>
+<a class="lk" href="https://wa.me/525596314008">¿Dudas? Escríbenos por WhatsApp</a></form></section>
+<section class="aire" style="background:var(--lila)"><div class="w tri"><div><h3>9 vitaminas</h3><p>A, B1, B2, B6, B9 (metiltetrahidrofolato), B12 (metilcobalamina), C, D3 y E.</p></div><div><h3>8 minerales</h3><p>Sodio, potasio, calcio, magnesio, yodo, fósforo, manganeso y zinc.</p></div><div><h3>0 azúcar</h3><p>Tampoco lleva gluten, lácteos, colorantes ni endulzantes artificiales.</p></div></div></section></div>
+
+<div data-v="que-es" data-campo="#ff5a2b" hidden>
+<section class="rep"><div class="w"><div><h1 class="cu" tabindex="-1">¿Qué es Holy <span class="gu">Moly?</span></h1><p class="en">Un suplemento en polvo que combina vitaminas, minerales y aminoácidos para ayudarte a reponer lo que tu cuerpo pierde en las fiestas, el ejercicio o los días muy activos.</p></div><img src="img/hielo.webp" alt="" class="flo"></div></section>
+<section class="aire"><div class="w"><h2 class="gr h2">un vaso y ya</h2><ol class="vin" id="vin"></ol></div></section>
+<section class="fes aire"><div class="w"><h2 class="cu" style="text-align:center;font-size:clamp(28px,3vw,44px);margin-bottom:26px">Todos en el mismo sobre</h2><div class="lin" id="lin"></div><div id="dato" aria-live="polite"></div><p style="text-align:center;font-size:15px;max-width:36em;margin:auto">Con 3 aminoácidos de invitados. Son datos generales de cada nutriente, no efectos del producto.</p></div></section>
+<section class="aire"><div class="w"><h2 class="gu" style="font-size:clamp(74px,10vw,170px);text-align:center;color:var(--coral)">Los créditos</h2><ul class="cre" id="cre"></ul></div></section>
+<section class="dud" style="padding-bottom:var(--aire)"><div class="w g3"><h2 class="gr h2">dudas de domingo</h2><section id="faqs" aria-label="Preguntas frecuentes"></section></div></section>
+</div>
+
+<div data-v="blog" data-campo="#ffffff" hidden><section class="cab"><div class="w"><h1 class="tm tapa" tabindex="-1" style="font-size:clamp(90px,24vw,400px);line-height:.74"><span class="entra" style="display:block">El suero</span></h1><p>El blog de Holy Moly. Ciencia, mitos y verdades de la cruda, contados sin regaños.</p></div></section><section><div class="w rev" id="rev"></div></section></div>
+<div data-v="nota" data-campo="#ffffff" hidden><article id="nota"></article></div>
+</main>
+
+<footer class="foot"><img class="bo" src="img/santa.webp" alt="" loading="lazy" width="1080" height="1200"><div class="w"><h2 class="cu">Nos vemos <br>el <span class="gu">domingo</span></h2><ul><li><a class="lk" href="https://wa.me/525596314008">WhatsApp 55 9631 4008</a></li><li><a class="lk" href="mailto:contacto@holyremedies.com.mx">contacto@holyremedies.com.mx</a></li><li><a class="lk" href="https://www.instagram.com/holyremediesmx">Instagram</a></li><li><a class="lk" href="https://www.facebook.com/holyremediesmx">Facebook</a></li></ul><p class="leg">Propuesta visual de Holy Remedies. Los empaques son modelos 3D provisionales, en espera de las fotos reales.</p></div></footer>
+<dialog id="dlg" closedby="any" aria-labelledby="dt"><div><div class="tic"><header><h2 id="dt">Tu cuenta</h2><button class="lk" type="button" id="cerrar">Cerrar</button></header><div id="items"></div></div></div></dialog>
+<script src="contenido.js"></script><script src="app.js"></script>
+</body>
+</html>
