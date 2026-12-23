@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Holy Moly editorial ligera</title>
+<meta name="claude:search" content="Versión ligera de la propuesta editorial de tienda en línea para Holy Moly, un suplemento en polvo: fondo blanco, una idea por pantalla, letras grandes y objetos 3D. Una bola disco con cruda gira al tocarla y termina con aureola. Incluye inicio, tienda, producto, qué es Holy Moly, blog y carrito de muestra. También: maqueta de ecommerce minimalista.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Gloock&family=Schibsted+Grotesk:wght@400..700&display=swap">
+<link rel="preload" as="image" href="img/cruda.webp">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="top"><div class="w"><a href="#inicio"><img src="img/logo.png" width="560" height="434" alt="Holy Moly, ir al inicio"></a>
+<nav aria-label="Principal"><a href="#tienda" data-r="tienda">Tienda</a><a href="#que-es" data-r="que-es">Qué es</a><a href="#blog" data-r="blog">Blog</a></nav>
+<button class="car" id="abrir" type="button">Carrito <b id="n">0</b></button><button class="menu" id="abre-nav" type="button">Menú</button></div></header>
+<dialog id="nav" aria-label="Menú"><button class="lk" type="button" id="cierra-nav">Cerrar</button><ul><li><a href="#inicio">Inicio</a></li><li><a href="#tienda">Tienda</a></li><li><a href="#que-es">Qué es</a></li><li><a href="#blog">Blog</a></li></ul><a class="lk" href="https://wa.me/525596314008">Escríbenos por WhatsApp</a></dialog>
+
+<main>
+<div data-v="inicio" data-t="Inicio">
+<section class="hero" id="hero" data-e="cruda"><h1 class="oc" tabindex="-1">Cruda realidad, sagrada solución</h1><div class="fo"><i></i></div>
+<div class="pal p1" aria-hidden="true" data-p="cruda|sagrada"></div>
+<div class="bola" id="bola"><img src="img/cruda.webp" width="1080" height="1200" alt="Bola disco con lentes blancos y una bolsa de hielo en la cabeza" fetchpriority="high"><canvas aria-hidden="true"></canvas></div>
+<div class="pal p2" aria-hidden="true" data-p="realidad|solución"></div>
+<div class="pie"><div class="w"><p><b class="so">Sagrada solución: </b>electrolitos, vitaminas y aminoácidos en polvo.</p><div class="acc"><a class="btn" href="#tienda">Comprar desde $336</a><button class="lk" type="button" id="vuelta">Dale la vuelta</button></div></div></div></section>
+<section class="aire"><div class="w"><h2 class="t2">Elige tu sabor</h2><div class="ps" id="tres"></div><p class="otra">¿No te decides? <a class="lk" href="#producto-arma">Arma tu caja</a></p></div></section>
+<section class="va"><div class="w"><div class="tx"><h2 class="t2">Agua fría, un sobre, mucho hielo</h2><p class="ent">Para después de la fiesta, el ejercicio o el calor.</p><a class="lk" href="#que-es">Ver qué contiene</a></div><img src="img/vaso.webp" alt="Vaso de Holy Moly naranja con hielos y un sobre" loading="lazy"></div></section>
+<section class="aire"><div class="w voz"><figure><blockquote>Probé otras opciones más económicas y no se comparan con Holy Moly.</blockquote><figcaption>Flavio</figcaption></figure></div></section>
+</div>
+
+<div data-v="tienda" data-t="Tienda" hidden>
+<section class="cab"><div class="w"><h1 class="t1" tabindex="-1">Tienda</h1><p class="ent">Envío sin costo a tu casa.</p></div></section>
+<section class="aire sin"><div class="w"><div class="ps dos" id="ana"></div></div></section>
+<section class="cua aire"><div class="w g2"><div><h2 class="t2"><label for="gente-n">Somos <output id="g-n">8</output> en la fiesta</label></h2><input type="range" id="gente-n" min="1" max="40" value="8"><p>Un sobre por persona, al mejor precio.</p></div><div class="tic" id="g-r" aria-live="polite"></div></div></section>
+</div>
+
+<div data-v="producto" hidden><section class="pdp"><div class="pos" id="pos"></div><form id="fp"><a class="lk" href="#tienda">← Tienda</a><h1 id="p-t" tabindex="-1"></h1><p id="p-d"></p>
+<fieldset id="f-arma"><legend id="cuenta" aria-live="polite"></legend><div class="ran" id="ran"></div><p style="margin-top:10px">Toca un sobre para cambiarle el sabor.</p></fieldset>
+<fieldset><legend class="oc">Elige</legend><div class="ops" id="ops"></div></fieldset>
+<div class="cif" id="p-p"></div><div class="com"><div class="st" role="group" aria-label="Cantidad"><button type="button" id="cm" aria-label="Quitar uno">−</button><output id="c">1</output><button type="button" id="cp" aria-label="Agregar uno">+</button></div><button class="btn" id="p-b">Agregar</button></div></form></section>
+<section class="aire"><div class="w"><h2 class="oc">Qué trae cada sobre</h2><dl class="num"><div><dt>vitaminas</dt><dd>9</dd></div><div><dt>minerales</dt><dd>8</dd></div><div><dt>aminoácidos</dt><dd>3</dd></div><div><dt>azúcar</dt><dd>0</dd></div></dl></div></section>
+<section class="aire sin"><div class="w g3"><h2 class="t2">Antes de pedir</h2><div id="faq3"></div></div></section></div>
+
+<div data-v="que-es" data-t="Qué es" hidden>
+<section class="cab"><div class="w"><h1 class="t1" tabindex="-1">¿Qué es <br>Holy <span class="mg">Moly?</span></h1><p class="ent">Un suplemento en polvo con vitaminas, minerales y aminoácidos para ayudarte a reponer lo que tu cuerpo pierde en las fiestas, el ejercicio o los días muy activos.</p></div></section>
+<section class="aire" id="pasos"><div class="w"><h2 class="t2">Un vaso y ya</h2><ol class="pas" id="vin"></ol></div></section>
+<section class="nut aire"><div class="w"><h2 class="t2">Todo en el mismo sobre</h2><div class="g4" id="nut"></div><p class="no">También lleva 3 aminoácidos. Sin gluten, lácteos, colorantes ni endulzantes artificiales.</p></div></section>
+<section class="aire"><div class="w g3"><h2 class="t2">Quién está detrás</h2><ul class="eq" id="cre"></ul></div></section>
+<section class="aire sin"><div class="w g3"><h2 class="t2">Dudas</h2><div id="faqs"></div></div></section>
+</div>
+
+<div data-v="blog" data-t="Blog" hidden><section class="cab"><div class="w"><h1 class="t1" tabindex="-1">Blog</h1><p class="ent">Ciencia, mitos y verdades de la cruda, sin regaños.</p></div></section><section id="rev"></section></div>
+<div data-v="nota" hidden><article id="nota"></article></div>
+</main>
+
+<footer class="foot"><div class="w"><div class="tx"><h2 class="t1">Nos vemos <br>el <span class="mg">domingo</span></h2><p>¿Dudas antes de comprar? Te respondemos por WhatsApp.</p><a class="btn" href="https://wa.me/525596314008">Escribir por WhatsApp</a><ul><li><a class="lk" href="mailto:contacto@holyremedies.com.mx">contacto@holyremedies.com.mx</a></li><li><a class="lk" href="https://www.instagram.com/holyremediesmx">Instagram</a></li><li><a class="lk" href="https://www.facebook.com/holyremediesmx">Facebook</a></li></ul><p class="leg">Propuesta visual. Los empaques son modelos 3D provisionales, en espera de las fotos reales.</p></div><img class="bo" src="img/santa.webp" alt="" loading="lazy" width="1080" height="1200"></div></footer>
+<dialog id="dlg" closedby="any" aria-labelledby="dt"><div><div class="tic"><header><h2 id="dt">Tu cuenta</h2><button class="lk" type="button" id="cerrar">Cerrar</button></header><div id="items"></div></div></div></dialog>
+<script src="contenido.js"></script><script src="app.js"></script>
+</body>
+</html>
