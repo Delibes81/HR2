@@ -25,15 +25,15 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 #nav{border:0;margin:0;padding:10px var(--m) 30px;width:100vw;max-width:none;height:100dvh;max-height:none;background:#fff;color:var(--vino)}#nav button{margin-left:auto;display:flex}#nav li a{display:block;font:400 clamp(52px,15vw,90px)/1.2 var(--tit);letter-spacing:-.03em;text-decoration:none}#nav ul{margin:8vh 0 6vh}
 
 /* Portada */
-.pista{height:calc(170svh - 76px)}.hero{position:sticky;top:76px;height:calc(100svh - 76px);min-height:540px;overflow:clip;--fs:min(20.5vw,38svh)}
-.hero .fo{position:absolute;inset:0 0 28%;background:var(--lila);overflow:clip}.hero .fo i{position:absolute;inset:0;background:var(--acido);clip-path:circle(0% at 50% 70%);transition:clip-path .95s cubic-bezier(.55,0,.25,1)}.hero[data-e=santa] .fo i{clip-path:circle(120% at 50% 70%)}
+.pista{height:calc(150svh - 76px)}.hero{position:sticky;top:76px;height:calc(100svh - 76px);min-height:540px;overflow:clip;--fs:min(20.5vw,38svh)}
+.hero .fo{position:absolute;inset:0 0 28%;background:var(--lila);overflow:clip}.hero .fo i{position:absolute;inset:0;background:var(--acido);clip-path:circle(0% at 50% 70%);transition:clip-path .7s cubic-bezier(.5,0,.25,1)}.hero[data-e=santa] .fo i{clip-path:circle(120% at 50% 70%)}
 .pal{position:absolute;left:0;right:0;height:1.22em;font:400 var(--fs)/1.12 var(--tit);letter-spacing:-.035em;overflow:clip;pointer-events:none;user-select:none}.pal span{position:absolute;inset:0;display:flex;justify-content:center;white-space:pre}.pal i{font-style:normal;display:block;transition:transform .75s var(--sale);transition-delay:calc(var(--i)*26ms)}
 .pal .b i{transform:translateY(112%)}[data-e=santa] .pal .a i{transform:translateY(-112%)}[data-e=santa] .pal .b i{transform:none}
 .p1{top:0}.p1 .b{color:var(--mag)}.p2{top:43%;z-index:2}
 .bola{position:absolute;top:1%;height:88%;aspect-ratio:9/10;left:50%;translate:-50% 0;touch-action:pan-y;cursor:grab;z-index:1}.bola:active{cursor:grabbing}.bola>*{position:absolute;inset:0;width:100%;height:100%;-webkit-user-drag:none;user-select:none}
 .hero .pie{position:absolute;left:0;right:0;bottom:8px;z-index:3;pointer-events:none}.hero .pie .w{display:flex;justify-content:space-between;align-items:center;gap:24px}.hero .pie .w>*{pointer-events:auto}.hero .pie p{max-width:20em;line-height:1.45}.acc{display:flex;gap:26px;align-items:center;flex-direction:row-reverse}
 @media(min-width:901px){.p1 .a i:nth-child(3){margin-right:.38em}}
-@media(max-width:900px){.pista{height:calc(170svh - 64px)}.hero{top:64px;height:calc(100svh - 64px);min-height:0;--fs:min(23.5vw,18.5svh)}.hero .fo{bottom:36%}.p1{top:1%}.bola{top:7%;height:auto;width:min(104vw,58svh)}.p2{top:calc(64% - .8em)}.hero .pie{bottom:16px}.hero .pie .w{flex-direction:column;align-items:flex-start;gap:14px}.acc{flex-direction:row;gap:22px}}
+@media(max-width:900px){.pista{height:calc(150svh - 64px)}.hero{top:64px;height:calc(100svh - 64px);min-height:0;--fs:min(23.5vw,18.5svh)}.hero .fo{bottom:36%}.p1{top:1%}.bola{top:7%;height:auto;width:min(104vw,58svh)}.p2{top:calc(64% - .8em)}.hero .pie{bottom:16px}.hero .pie .w{flex-direction:column;align-items:flex-start;gap:14px}.acc{flex-direction:row;gap:22px}}
 @media(max-width:900px) and (max-height:720px){.bola{width:min(80vw,46svh)}}
 
 /* Productos: sueltos sobre blanco, el empaque pone el color */
@@ -122,5 +122,5 @@ details{border-top:1px solid #4b0a1440}details:last-child{border-bottom:1px soli
 .pr .an::after{bottom:13%}.ran button{aspect-ratio:1/1.02}.pos[data-k=arma]+form{padding-block:20px}.pos[data-k=arma]+form fieldset{margin-top:20px}
 @media(max-width:900px){.vs{mask:linear-gradient(#0000 0,#000 11%)}}
 @media(max-width:900px) and (max-height:560px){.hero .fo{bottom:26%}.hero .pie{bottom:10px}.hero .pie .w{flex-direction:row;align-items:center}.p2{top:calc(72% - .8em)}.va>.w{height:420px;grid-template:minmax(0,1fr)/minmax(0,1.2fr) minmax(0,1fr)}.va .tx{padding-top:0}.vs{margin:0;mask:none}}
-@media(min-width:761px) and (max-width:900px){.pista{height:calc(170svh - 76px)}.hero,.va>.w{top:76px;height:calc(100svh - 76px)}}
+@media(min-width:761px) and (max-width:900px){.pista{height:calc(150svh - 76px)}.hero,.va>.w{top:76px;height:calc(100svh - 76px)}}
 @media(min-width:761px) and (max-width:900px) and (max-height:560px){.pista{height:auto}.hero,.va>.w{top:0}.va>.w{height:420px}}

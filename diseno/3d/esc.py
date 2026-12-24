@@ -31,10 +31,10 @@ for e in esc:
                 x,y=rn.uniform(-1.7,1.5),rn.uniform(-1.5,-.3);q=mesh('t',[(-.055,-.055,0),(.055,-.055,0),(.055,.055,0),(-.055,.055,0)],[(0,1,2,3)],mr,smooth=False);q.location=(x,y,-.98+rn.random()*.04);q.rotation_euler=(rn.uniform(-.5,.5),rn.uniform(-.5,.5),rn.random()*6);m=q.modifiers.new('s','SOLIDIFY');m.thickness=.025
             cam((0,-9.2,1.9),(0,0,-.12),84);render(D+'o_tirada.png')
         if e=='spin':
-            N=64;b=bolsa();h=halo();a,z=int(sys.argv[4]),int(sys.argv[5]);ez=lambda t:t*t*(3-2*t)
+            N=128;b=bolsa();h=halo();a,z=int(sys.argv[4]),int(sys.argv[5]);ez=lambda t:t*t*(3-2*t)
             for i in range(a,z):
-                t=i/(N-1);r=ez(t);y=.3*r+.7*t;d.rotation_euler=(rad(4-7*r),rad(-9+15*r),rad(-10-338*y));q=min(1,t/.42);b.location=(.26+.9*q*q,-.12,1.10+1.9*q*q);b.rotation_euler=(rad(8),rad(15+80*q),rad(60*q));b.hide_render=q>=1
-                w=max(0,(t-.55)/.45);k=1-(1-w)**3;h.hide_render=w<=0;h.location=(.12,0,1.36+1.5*(1-k));h.rotation_euler=(rad(17+40*(1-k)),rad(9),0);render(D+f'spin/{i:02d}.png')
+                t=i/(N-1);r=ez(t);y=.1*r+.9*t;d.rotation_euler=(rad(4-7*r),rad(-9+15*r),rad(-10-338*y));q=min(1,t/.42);b.location=(.26+.9*q*q,-.12,1.10+1.9*q*q);b.rotation_euler=(rad(8),rad(15+80*q),rad(60*q));b.hide_render=q>=1
+                w=max(0,(t-.55)/.45);k=1-(1-w)**3;h.hide_render=w<=0;h.location=(.12,0,1.36+1.5*(1-k));h.rotation_euler=(rad(17+40*(1-k)),rad(9),0);render(D+f'spin/{i:03d}.png')
     if e in('sn','sl'):R(420,1200);luces();s=sobre(e[1]);s.rotation_euler=(0,0,rad(-14));cam((0,-14,.0),(0,0,0),108);render(D+f'o_{e}.png')
     if e in('cn','cl'):R(1000,1150);luces();c=caja(e[1]);c.rotation_euler=(0,0,rad(-24));c.location=(0,0,-2.05);cam((0,-15,2.6),(0,0,.12),92);render(D+f'o_{e}.png')
     if e=='mix':
