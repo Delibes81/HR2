@@ -105,7 +105,7 @@ details{border-top:1px solid #4b0a1440}details:last-child{border-bottom:1px soli
 /* ---------- Movimiento ---------- */
 .sq{position:relative;display:block}.sq>canvas{position:absolute;inset:0;width:100%;height:100%;visibility:hidden;max-width:none;pointer-events:none}.sq.va-sq>canvas{visibility:visible}.sq.va-sq>img{visibility:hidden}
 #luz{position:absolute;inset:0;width:100%;height:100%}
-.hero{isolation:isolate}.p1{z-index:0}.bola{will-change:transform;rotate:var(--ld,0deg);transition:rotate .7s var(--sale);transform-origin:50% 0}.bola>canvas{visibility:hidden}.bola.viva>canvas{visibility:visible}#rs,.bola.viva>img{visibility:hidden}.bola.quieta>canvas{opacity:0;transition:opacity .35s}.hero[data-e=cruda] .bola.quieta>#rc,.hero[data-e=santa] .bola.quieta>#rs{visibility:visible}
+.hero{isolation:isolate}.p1{z-index:0}.bola{will-change:transform;rotate:var(--ld,0deg);transition:rotate .7s var(--sale);transform-origin:50% 0}.bola>canvas{visibility:hidden}.bola.viva>canvas{visibility:visible}.bola>img{z-index:1;will-change:opacity}#rs,.bola.viva>img{opacity:0}.bola.viva.q0>#rc,.bola.viva.q1>#rs{opacity:1;transition:opacity .3s}
 .bola::before{content:"";position:absolute;left:50%;bottom:72%;width:2px;height:110vh;background:var(--vino);opacity:0}
 .abre .bola{transform:translateY(-118%)}.abre.baja .bola{transform:none}.abre .pal .a i{transform:translateY(112%)}.abre.l1 .p1 .a i,.abre.l2 .p2 .a i{transform:none}
 .abre .hero .pie{opacity:0;translate:0 14px}.hero .pie{transition:opacity .6s,translate .8s var(--sale)}.abre.l2 .hero .pie{opacity:1;translate:0}
