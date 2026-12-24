@@ -3,18 +3,18 @@ import sys,os;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from lib import *
 import lib
 e,Q,S,F,OUT=sys.argv[1],float(sys.argv[2]),int(sys.argv[3]),sys.argv[4],sys.argv[5]
-F=list(range(int(F.split('-')[0]),int(F.split('-')[1])+1)) if '-' in F else [int(x) for x in F.split(',')]
+F=list(range(int(F.split('-')[0]),int(F.split('-')[1])+1)) if '-' in F else [float(x) if '.' in x else int(x) for x in F.split(',')]
 os.makedirs(OUT,exist_ok=True);rad=math.radians
 if not os.path.exists(ENV):bpy.ops.wm.read_factory_settings(use_empty=True);make_env(ENV)
 def R(w,h):return reset(int(w*Q),int(h*Q),S)
 cl=lambda t:max(0,min(1,t));tr=lambda t,a,b:cl((t-a)/(b-a));sal=lambda t:1-(1-t)**3;ez=lambda t:t*t*(3-2*t);mz=lambda a,b,t:a+(b-a)*t
 reb=lambda t:0 if t<=0 else 1 if t>=1 else 1+2.2*(t-1)**3+1.2*(t-1)**2   # sale con un rebote corto
-def out(i):render(f'{OUT}/{i:02d}.png')
-if e=='llega':   # 30 cuadros: gira frenando, le cae la bolsa, se hunde y se acomoda en la pose cruda
-    N=30;R(900,1000);luces();d=disco();b=bolsa();cam((0,-9.2,.55),(0,0,.27),88)
+def out(i):render(f'{OUT}/{i:02d}.png' if isinstance(i,int) else f'{OUT}/{i:04.1f}.png')   # cuadros intermedios: 19.5
+if e=='llega':   # 50 cuadros: gira despacio (máx. 5° por cuadro para que los espejos no parpadeen), le cae la bolsa, se hunde y se acomoda en la pose cruda
+    N=50;R(900,1000);luces();d=disco();b=bolsa();cam((0,-9.2,.55),(0,0,.27),88)
     for i in F:
-        t=i/(N-1);g=sal(tr(t,0,.72));c=tr(t,.40,.60);a=tr(t,.60,1);am=math.exp(-4.2*a)*(1-a);on=math.sin(a*pi*3.2)*am if a>0 else 0
-        d.rotation_euler=(rad(4+9*on),rad(mz(3,-9,ez(tr(t,.5,.75)))-5*on),rad(-10-430*(1-g)));d.location=(0,0,-.13*on)
+        t=i/(N-1);g=math.sin(tr(t,0,.74)*pi/2);c=tr(t,.40,.60);a=tr(t,.60,1);am=math.exp(-4.2*a)*(1-a);on=math.sin(a*pi*3.2)*am if a>0 else 0
+        d.rotation_euler=(rad(4+9*on),rad(mz(3,-9,ez(tr(t,.5,.75)))-5*on),rad(-10-115*(1-g)));d.location=(0,0,-.13*on)
         ap=(1-.42*math.cos(a*pi*3)*am) if a>0 else 1.12
         b.hide_render=c<=0;b.location=(.26,-.12,1.10+2.0*(1-c*c)-.16*(1-ap if ap<1 else 0)-.13*on);b.scale=(1+.5*(1-ap),1+.5*(1-ap),ap);b.rotation_euler=(rad(8),rad(mz(-20,15,c)-7*on),rad(-50*(1-c)));out(i)
 if e in('cn','cl'):   # 20 cuadros: la caja gira y los sobres saltan uno por uno
