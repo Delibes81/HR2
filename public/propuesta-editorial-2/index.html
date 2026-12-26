@@ -34,7 +34,7 @@
 <div data-v="tienda" data-t="Tienda" hidden>
 <section class="cab"><div class="w"><h1 class="t1" tabindex="-1">Tienda</h1><p class="ent">Envío sin costo a tu casa.</p></div></section>
 <section class="aire sin"><div class="w"><div class="ps dos" id="ana"></div></div></section>
-<section class="cua aire"><div class="w g2"><div><h2 class="t2"><label for="gente-n">Somos <output id="g-n">8</output> en la fiesta</label></h2><input type="range" id="gente-n" min="1" max="40" value="8"><p>Un sobre por persona, al mejor precio.</p></div><div class="tic" id="g-r" aria-live="polite"></div></div></section>
+<section class="cua aire"><div class="w g2"><div><h2 class="t2"><label for="gente-n">Somos <output id="g-n">8</output> en la fiesta</label></h2><div class="gen" id="gen" aria-hidden="true"></div><input type="range" id="gente-n" min="1" max="40" value="8"><p>Un sobre por persona, al mejor precio.</p></div><div class="tic" id="g-r" aria-live="polite"></div></div></section>
 </div>
 
 <div data-v="producto" hidden><section class="pdp"><div class="pos" id="pos"></div><form id="fp"><a class="lk" href="#tienda">← Tienda</a><h1 id="p-t" tabindex="-1"></h1><p id="p-d"></p>
@@ -57,6 +57,7 @@
 </main>
 
 <footer class="foot"><div class="w"><div class="tx"><h2 class="t1">Nos vemos <br>el <span class="mg">domingo</span></h2><p>¿Dudas antes de comprar? Te respondemos por WhatsApp.</p><a class="btn" href="https://wa.me/525596314008">Escribir por WhatsApp</a><ul><li><a class="lk" href="mailto:contacto@holyremedies.com.mx">contacto@holyremedies.com.mx</a></li><li><a class="lk" href="https://www.instagram.com/holyremediesmx">Instagram</a></li><li><a class="lk" href="https://www.facebook.com/holyremediesmx">Facebook</a></li></ul><p class="leg">Propuesta visual. Los sobres recrean el empaque real; el diseño de la caja es provisional.</p></div><span class="sq bo" data-s="giro"><img src="img/santa.webp" alt="" loading="lazy" width="1080" height="1200"><canvas aria-hidden="true"></canvas></span></div></footer>
+<div id="telon" aria-hidden="true" hidden><b></b></div>
 <dialog id="dlg" closedby="any" aria-labelledby="dt"><div><div class="tic"><header><h2 id="dt">Tu cuenta</h2><button class="lk" type="button" id="cerrar">Cerrar</button></header><div id="items"></div></div></div></dialog>
 <script src="contenido.js"></script><script src="app.js"></script>
 </body>

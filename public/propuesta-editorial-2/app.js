@@ -9,7 +9,7 @@ limon:{t:'Caja Limón',c:'limón',n:10,p:520,a:650,i:'cl',fz:'min(27cqw,26cqh)',
 mix:{t:'3 Pack Mix',c:'mix',n:6,p:336,a:420,i:'mix',fz:'min(38cqw,28cqh)',d:'6 sobres para probar los dos sabores.'},
 arma:{t:'Arma tu caja',c:'la tuya',n:10,p:520,i:'sn',fz:'min(21cqw,24cqh)',d:'10 sobres, mitad y mitad o como quieras. Precio de muestra.'}};
 const info=k=>P[k]||{...P.arma,t:'Mi caja: '+[...k.slice(1)].filter(x=>x==='n').length+' naranja, '+[...k.slice(1)].filter(x=>x==='l').length+' limón'};
-const pro=k=>{const p=P[k],ar=k==='arma';return`<article class="pr" data-k="${k}"><div class="fo ${ar?'fila':k==='mix'?'an':''}">${ar?[...'nlnln'].map(c=>im('s'+c)).join(''):sq(p.i,p.i)}</div><h3><a href="#producto-${k}">${ar?p.t:p.c}</a></h3><div class="f"><p><b>${mx(p.p)}</b>${p.a?`<s>${mx(p.a)}</s>`:''}<br>${p.n} sobres</p>${ar?`<a class="btn" href="#producto-arma">Armarla</a>`:`<button class="btn" type="button" data-add="${k}" aria-label="Agregar ${p.t}">Agregar</button>`}</div></article>`};
+const pro=k=>{const p=P[k],ar=k==='arma';return`<article class="pr" data-k="${k}"><div class="fo ${ar?'fila':k==='mix'?'an':''}">${ar?[...'nlnln'].map((c,i)=>im('s'+c).replace('<img',`<img style="--i:${i}"`)).join(''):sq(p.i,p.i)}</div><h3><a href="#producto-${k}">${ar?p.t:p.c}</a></h3><div class="f"><p><b>${mx(p.p)}</b>${p.a?`<s>${mx(p.a)}</s>`:''}<br>${p.n} sobres</p>${ar?`<a class="btn" href="#producto-arma">Armarla</a>`:`<button class="btn" type="button" data-add="${k}" aria-label="Agregar ${p.t}">Agregar</button>`}</div></article>`};
 
 /* ---------- Secuencias: renders 3D cuadro por cuadro. Se cargan al acercarse y corren una vez ---------- */
 const lim=t=>Math.max(0,Math.min(1,t)),suave=t=>t*t*(3-2*t),carga=s=>{const i=new Image();i.src=s;return i.decode().then(()=>i)},guarda={};
@@ -29,8 +29,13 @@ const sq=(s,img,al='')=>{const c=SEC[s].c;return`<span class="sq" data-s="${s}">
 async function mueve(e,modo){if(!e||e.va||ahorra())return;const o=await trae(e.dataset.s).todo;if(!o||e.va||!e.isConnected)return;e.va=true;const cv=e.lastElementChild,n=o.n-1,b=SEC[e.dataset.s].b||0,pin=e.dataset.s==='giro'?gira:pinta;pin(cv,o,modo==='entra'?0:n);e.classList.add('va-sq');
 await corre(modo==='entra'?SEC[e.dataset.s].ms:900,q=>pin(cv,o,modo==='entra'?q*n:q<.38?n-(n-b)*suave(q/.38):b+(n-b)*(q-.38)/.62));await e.firstElementChild.decode?.().catch(()=>{});e.classList.remove('va-sq');e.va=false}
 const cerca=new IntersectionObserver(l=>l.forEach(x=>{if(!x.isIntersecting)return;const e=x.target;cerca.unobserve(e);if(ahorra())return;trae(e.dataset.s).todo.then(o=>{if(!o||e.vista||!e.isConnected)return;(e.dataset.s==='giro'?gira:pinta)(e.lastElementChild,o,0);e.classList.add('va-sq');e.lista=true})}),{rootMargin:'900px 0px'});
-const llega=new IntersectionObserver(l=>l.forEach(x=>{if(!x.isIntersecting)return;const e=x.target;llega.unobserve(e);e.vista=true;if(e.matches('.sq')){if(e.lista)mueve(e,'entra')}else if(!quieto.matches)e.dataset.cuenta?cuenta(e):e.classList.add('ya')}),{threshold:.55});
-const vigila=r=>{r.querySelectorAll('.sq[data-s]:not([data-ok])').forEach(e=>{if(e.closest('#pos'))return;e.dataset.ok=1;cerca.observe(e);llega.observe(e)});r.querySelectorAll('[data-cuenta],.fila,.voz blockquote').forEach(e=>{if(!e.dataset.ok){e.dataset.ok=1;llega.observe(e)}})};
+const llega=new IntersectionObserver(l=>l.forEach(x=>{if(!x.isIntersecting)return;const e=x.target;llega.unobserve(e);e.vista=true;if(e.matches('.sq')){cortina.then(()=>{if(e.lista)mueve(e,'entra')})}else if(!quieto.matches)cuenta(e)}),{threshold:.55});
+/* Lo que se anima al aparecer: se guarda ANTES de verse (.esp) y se suelta al entrar (.ya). Así nada se ve, se esconde y vuelve a salir */
+const ESP='.fila,.pas .fo,.dn .fo,.des,.nut li,.mito div,#g-r,.g3 details',suelta=e=>{e.classList.remove('esp');e.classList.add('ya');/* al terminar se quita: si no, volver a la ruta la repetiría */Promise.allSettled(e.getAnimations({subtree:true}).map(a=>a.finished)).then(()=>e.classList.remove('ya'))};
+/* Mientras el telón tapa, nada arranca: se perdería la mitad */
+let cortina=Promise.resolve();
+const asoma=new IntersectionObserver(l=>l.forEach(x=>{if(x.isIntersecting||x.boundingClientRect.bottom<0){asoma.unobserve(x.target);cortina.then(()=>suelta(x.target))}}),{threshold:.2,rootMargin:'0px 0px -8% 0px'});
+const vigila=r=>{if(!quieto.matches)r.querySelectorAll(ESP).forEach(e=>{if(!e.dataset.ok){e.dataset.ok=1;if(e.matches('li,details'))e.style.setProperty('--o',[...e.parentNode.children].indexOf(e)%6);e.classList.add('esp');asoma.observe(e)}});r.querySelectorAll('.sq[data-s]:not([data-ok])').forEach(e=>{if(e.closest('#pos'))return;e.dataset.ok=1;cerca.observe(e);llega.observe(e)});r.querySelectorAll('[data-cuenta]').forEach(e=>{if(!e.dataset.ok){e.dataset.ok=1;llega.observe(e)}})};
 const cuenta=e=>{const z=+e.dataset.cuenta,a=z?0:9;corre(800,q=>e.textContent=Math.round(a+(z-a)*(1-(1-q)**3)))};
 document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const p=e.target.closest('.pr,#pos');if(!p||p.contains(e.relatedTarget))return;const s=p.querySelector('.sq');if(s&&(s.vista||p.id==='pos'))mueve(s,'salta')});
 
@@ -84,11 +89,20 @@ new IntersectionObserver((l,ob)=>{if(l[0].isIntersecting&&!ahorra()){ob.disconne
 
 $('#tres').innerHTML=['naranja','limon','mix'].map(pro).join('');$('#ana').innerHTML=Object.keys(P).map(pro).join('');
 
+/* ---------- Titulares: suben letra por letra o palabra por palabra, como en la portada ---------- */
+const parte=(h,modo)=>{if(!h||h.dataset.p)return h;h.dataset.p=1;let n=0;const oc=modo==='letra'&&h.matches('h1')?h.innerText.replace(/\s+/g,' ').trim():'',ab=x=>[...x.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.data.split(/(\s+)/).forEach(w=>{if(!w)return;if(!w.trim())return f.append(' ');const p=document.createElement('span');p.className='pl';(modo==='letra'?[...w]:[w]).forEach(l=>{const i=document.createElement('i');i.textContent=l;i.style.setProperty('--i',n++);p.append(i)});f.append(p)});c.replaceWith(f)}else if(c.nodeType===1&&c.tagName!=='BR')ab(c)});ab(h);if(oc){const v=document.createElement('span');v.setAttribute('aria-hidden','true');v.append(...h.childNodes);const t=document.createElement('span');t.className='oc';t.textContent=oc;h.append(t,v)}return h};
+const alza=(h,espera=0,paso=28)=>{if(!h||quieto.matches)return;h.querySelectorAll('.pl i').forEach((l,i)=>l.animate([{transform:'translateY(112%) rotate(7deg)'},{transform:'none'}],{duration:780,delay:espera+i*paso,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'}))};
+$$('.cab h1').forEach(h=>parte(h,'letra'));
+
 /* ---------- Tienda: cuánto pedir para la fiesta ---------- */
 let caja='nnnnnlllll',car={},cant=1,gente=8,cual='naranja';
 function combo(n){let m=null;for(let a=0;a<=4;a++)for(let b=0;b<=7;b++){const s=10*a+6*b,p=a*520+b*336;if(s>=n&&(!m||p<m.p))m={a,b,s,p}}return m}
 function fiesta(){const c=combo(gente),l=(q,t,p)=>q?`<p class="l"><span>${q} ${t}</span><span>${mx(q*p)}</span></p>`:'';$('#g-n').textContent=gente;$('#gente-n').setAttribute('aria-valuetext',gente+(gente>1?' personas':' persona'));$('#g-r').innerHTML=`<h3>${c.s} sobres</h3>${l(c.a,c.a>1?'cajas de 10':'caja de 10',520)}${l(c.b,c.b>1?'packs mix de 6':'pack mix de 6',336)}<p class="l to"><span>Total</span><span>${mx(c.p)}</span></p><button class="btn" type="button" id="g-add">Agregar todo</button>`}
-$('#gente-n').oninput=e=>{gente=+e.target.value;fiesta()};
+/* Un sobre por persona, parado sobre la barra */
+$('#gen').innerHTML=[...Array(40)].map((_,i)=>`<img src="img/s${i%3===1?'l':'n'}.webp" alt="" loading="lazy" style="--x:${i};--g:${(i*37%11)-5}deg;--h:${(i*53%7)-3}">`).join('');
+let antes=0;const junta=()=>{[...$('#gen').children].forEach((e,i)=>{const s=i<gente;if(s===e.classList.contains('on'))return;e.style.transitionDelay=Math.min(260,Math.abs(i-(s?antes:antes-1))*22)+'ms';e.classList.toggle('on',s)});antes=gente};
+new IntersectionObserver((l,ob)=>{if(l[0].isIntersecting){ob.disconnect();$('#gen').vista=true;junta()}},{threshold:.4}).observe($('#gen'));
+$('#gente-n').oninput=e=>{const p0=combo(gente).p;gente=+e.target.value;fiesta();if($('#gen').vista)junta();if(p0!==combo(gente).p&&!quieto.matches)$('#g-r .to').animate([{transform:'none'},{transform:'scale(1.045)'},{transform:'none'}],{duration:260,easing:'ease-out'})};
 
 /* ---------- Carrito ---------- */
 const dlg=$('#dlg'),orden=k=>P[k]?k:'m'+[...k.slice(1)].sort().reverse().join('');
@@ -107,24 +121,30 @@ if(d.add)agrega([[d.add,1]],b,d.add==='limon'?'sl':'sn');else if(d.q){mas(d.q,+d
 $('#ops').innerHTML=Object.entries(P).map(([k,p])=>`<label><input type="radio" name="pro" id="o-${k}" value="${k}">${{naranja:'Naranja',limon:'Limón',mix:'Mix',arma:'Arma tu caja'}[k]}</label>`).join('');
 $('#ran').innerHTML=[...Array(10)].map((_,i)=>`<button type="button" data-i="${i}"><img alt=""></button>`).join('');
 function ranuras(){$$('#ran button').forEach((b,i)=>{b.setAttribute('aria-label',`Sobre ${i+1}: ${caja[i]==='l'?'limón':'naranja'}`);b.firstChild.src=`img/s${caja[i]}.webp`});const l=[...caja].filter(c=>c==='l').length;$('#cuenta').textContent=`${10-l} de naranja y ${l} de limón`}
-$('#ran').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const i=+b.dataset.i;caja=caja.slice(0,i)+(caja[i]==='l'?'n':'l')+caja.slice(i+1);ranuras();if(!quieto.matches)b.firstChild.animate([{transform:'translateY(46%) rotateY(180deg)'},{transform:'translateY(-14%) rotateY(0)',offset:.6},{transform:'none'}],{duration:380,easing:'cubic-bezier(.3,1.2,.5,1)'})};
-function prod(){const p=P[cual];$('#o-'+cual).checked=true;$('#p-t').textContent=p.t;$('#p-d').textContent=p.d;$('#f-arma').hidden=cual!=='arma';$('#p-p').innerHTML=`<b>${mx(p.p*cant)}</b>${p.a?`<s>${mx(p.a*cant)}</s>`:''}<small>${mx(p.p/p.n)} por sobre. Envío sin costo.</small>`;$('#c').textContent=cant;$('#p-b').textContent=`Agregar ${mx(p.p*cant)}`;$('#cm').disabled=cant<2;document.title=p.t+', Holy Moly';
-const s=$('#pos');if(s.dataset.k===cual)return;s.dataset.k=cual;s.innerHTML=`<div style="--fz:${p.fz}"><b aria-hidden="true">${p.c}</b>${sq(cual==='arma'?'mix':p.i,cual==='arma'?'mix':p.i,cual==='arma'?'Seis sobres de Holy Moly en abanico':p.t+', modelo provisional del empaque')}</div>`;const q=$('#pos .sq');setTimeout(()=>mueve(q,'salta'),420)}
-$('#ops').onchange=e=>{cual=e.target.value;cant=1;prod();history.replaceState(null,'','#producto-'+cual);hoy=leer()};$('#cm').onclick=()=>{cant--;prod()};$('#cp').onclick=()=>{cant++;prod()};
+$('#ran').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const i=+b.dataset.i;caja=caja.slice(0,i)+(caja[i]==='l'?'n':'l')+caja.slice(i+1);ranuras();const f=$$('#pos .aba i')[i];if(f)f.firstChild.src=`img/s${caja[i]}.webp`;if(quieto.matches)return;f?.firstChild.animate([{transform:'translateY(-34%) rotateY(180deg)'},{transform:'translateY(-22%) rotateY(0)',offset:.45},{transform:'none'}],{duration:560,easing:'cubic-bezier(.3,1.1,.5,1)'});b.firstChild.animate([{transform:'translateY(46%) rotateY(180deg)'},{transform:'translateY(-14%) rotateY(0)',offset:.6},{transform:'none'}],{duration:380,easing:'cubic-bezier(.3,1.2,.5,1)'})};
+/* El abanico de "Arma tu caja" es la mezcla real de quien compra */
+const aba=()=>`<span class="aba" role="img" aria-label="Abanico con tus 10 sobres">${[...caja].map((c,i)=>`<i style="--i:${i}"><img src="img/s${c}.webp" alt=""></i>`).join('')}</span>`;
+let pesos=0;const precio=z=>{const e=$('#p-p b'),a=pesos;pesos=z;if(!a||a===z||quieto.matches)return;const y=e.y=(precio.n=(precio.n||0)+1);corre(320,q=>{if(precio.n===y)e.textContent=mx(Math.round((a+(z-a)*(1-(1-q)**3))/4)*4)}).then(()=>{if(precio.n===y)e.textContent=mx(z)})};
+function prod(dir=0){const p=P[cual];$('#o-'+cual).checked=true;$('#p-t').textContent=p.t;$('#p-d').textContent=p.d;$('#f-arma').hidden=cual!=='arma';$('#p-p').innerHTML=`<b>${mx(p.p*cant)}</b>${p.a?`<s>${mx(p.a*cant)}</s>`:''}<small>${mx(p.p/p.n)} por sobre. Envío sin costo.</small>`;$('#c').textContent=cant;$('#p-b').textContent=`Agregar ${mx(p.p*cant)}`;$('#cm').disabled=cant<2;document.title=p.t+', Holy Moly';
+precio(p.p*cant);const s=$('#pos');if(s.dataset.k===cual)return;s.dataset.k=cual;const sale=dir&&!quieto.matches?s.lastElementChild:null,nue=document.createElement('div');nue.style.setProperty('--fz',p.fz);nue.innerHTML=`<b aria-hidden="true">${p.c}</b>${cual==='arma'?aba():sq(p.i,p.i,p.t+', modelo provisional del empaque')}`;[...s.children].forEach(x=>x!==sale&&x.remove());if(dir)nue.style.animation='none';s.append(nue);parte(nue.firstChild,'letra');if(dir)cambia(sale,nue,dir);const q=nue.querySelector('.sq');if(q)setTimeout(()=>mueve(q,'salta'),dir?520:420)}
+/* Cambiar de sabor: uno sale por un lado y el otro entra por el contrario */
+function cambia(sale,nue,dir){if(quieto.matches)return;const ob=nue.lastElementChild,ez='cubic-bezier(.16,1,.3,1)';if(sale){sale.setAttribute('aria-hidden','true');sale.animate([{transform:'none'},{transform:`translateX(${-dir*105}%) rotate(${-dir*7}deg)`}],{duration:380,easing:'cubic-bezier(.6,0,.8,.4)',fill:'forwards'}).finished.finally(()=>sale.remove())}
+alza(nue.firstChild,180,34);ob.animate([{transform:`translateX(${dir*170}%) rotate(${dir*14}deg)`},{transform:'none'}],{duration:760,delay:130,easing:ez,fill:'backwards'});$('#p-t').animate([{transform:'translateY(18px)',opacity:0},{transform:'none',opacity:1}],{duration:460,easing:ez})}
+$('#ops').onchange=e=>{const O=Object.keys(P),a=O.indexOf(cual);cual=e.target.value;cant=1;prod(O.indexOf(cual)>a?1:-1);history.replaceState(null,'','#producto-'+cual);hoy=leer()};$('#cm').onclick=()=>{cant--;prod()};$('#cp').onclick=()=>{cant++;prod()};
 $('#fp').onsubmit=e=>{e.preventDefault();agrega([[cual==='arma'?'m'+caja:cual,cant]],e.submitter,cual==='limon'?'sl':'sn');cant=1;prod()};
 
 /* ---------- Qué es ---------- */
 const duda=([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`;
 $('#faqs').innerHTML=DUDAS.map(duda).join('');$('#faq3').innerHTML=[1,2,3].map(i=>duda(DUDAS[i])).join('');
-$('#vin').innerHTML=[['Agua natural','Bien fría y sin gas.','agua'],['Un sobre','Completo.','sn'],['Revuelve','Hasta que el polvo desaparezca.','mezcla'],['Mucho hielo','Y listo.','vaso']].map(([t,d,i])=>`<li><div class="fo">${im(i)}</div><h3>${t}</h3><p>${d}</p></li>`).join('');
-$('#nut').innerHTML=[['9 vitaminas',NUTRI.vit.map(([s,n])=>['Vitamina '+s,n.startsWith('Vitamina')?'':n])],['8 minerales',NUTRI.min.map(([,n])=>[n,''])]].map(([t,l])=>`<div><h3>${t}</h3><ul>${l.map(([a,b])=>`<li>${a}${b?`<span>${b}</span>`:''}</li>`).join('')}</ul></div>`).join('');
+$('#vin').innerHTML=[['Agua natural','Bien fría y sin gas.','agua'],['Un sobre','Completo.','sn'],['Revuelve','Hasta que el polvo desaparezca.','mezcla'],['Mucho hielo','Y listo.','vaso']].map(([t,d,i])=>`<li><div class="fo m-${i}">${im(i)}</div><h3>${t}</h3><p>${d}</p></li>`).join('');
+$('#nut').innerHTML=[['<span data-cuenta="9">9</span> vitaminas',NUTRI.vit.map(([s,n])=>['Vitamina '+s,n.startsWith('Vitamina')?'':n])],['<span data-cuenta="8">8</span> minerales',NUTRI.min.map(([,n])=>[n,''])]].map(([t,l])=>`<div><h3>${t}</h3><ul>${l.map(([a,b])=>`<li>${a}${b?`<span>${b}</span>`:''}</li>`).join('')}</ul></div>`).join('');
 $('#cre').innerHTML=EQUIPO.map(([n,r])=>`<li><b>${n}</b><span>${r}</span></li>`).join('');
 
 /* ---------- Blog ---------- */
 const V={mitos:'taco',resaca:'tirada',tragos:'tragos'},K=Object.keys(NOTAS);
-const min=n=>`<p>${n.m} min de lectura</p>`,chica=k=>`<a href="#blog-${k}" data-k="blog-${k}"><div class="fo">${im(V[k])}</div><h3>${NOTAS[k].t}</h3>${min(NOTAS[k])}</a>`;
-$('#rev').innerHTML=`<a class="des" href="#blog-${K[0]}"><div><h2>${NOTAS[K[0]].t}</h2>${min(NOTAS[K[0]])}</div>${im(V[K[0]])}</a><div class="aire"><div class="w dn">${K.slice(1).map(chica).join('')}</div></div>`;
-function nota(k){const n=NOTAS[k];document.title=n.t;$('#nota').innerHTML=`<header class="port" style="view-transition-name:cartel"><div><a class="lk" href="#blog">← Blog</a><h1 tabindex="-1">${n.t}</h1><p>${n.a}, ${n.m} min de lectura</p></div><img src="img/${V[k]}.webp" alt=""></header><div class="w aire"><div class="cue">${n.h}</div></div><div class="w"><div class="uno">${pro('mix')}<div><h2 class="t2" style="font-size:clamp(34px,3.6vw,54px)">Prueba los dos sabores</h2></div></div></div><div class="aire"><div class="w dn">${K.filter(x=>x!==k).map(chica).join('')}</div></div>`}
+const min=n=>`<p>${n.m} min de lectura</p>`,chica=k=>`<a href="#blog-${k}" data-k="blog-${k}"><div class="fo m-${V[k]}">${im(V[k])}</div><h3>${NOTAS[k].t}</h3>${min(NOTAS[k])}</a>`;
+$('#rev').innerHTML=`<a class="des" href="#blog-${K[0]}" data-k="blog-${K[0]}"><div><h2>${NOTAS[K[0]].t}</h2>${min(NOTAS[K[0]])}</div>${im(V[K[0]])}</a><div class="aire"><div class="w dn">${K.slice(1).map(chica).join('')}</div></div>`;
+function nota(k){const n=NOTAS[k];document.title=n.t;$('#nota').innerHTML=`<header class="port" style="view-transition-name:cartel"><div><a class="lk" href="#blog">← Blog</a><h1 tabindex="-1">${n.t}</h1><p>${n.a}, ${n.m} min de lectura</p></div><img src="img/${V[k]}.webp" alt=""></header><div class="w aire"><div class="cue">${n.h}</div></div><div class="w"><div class="uno">${pro('mix')}<div><h2 class="t2" style="font-size:clamp(34px,3.6vw,54px)">Prueba los dos sabores</h2></div></div></div><div class="aire"><div class="w dn">${K.filter(x=>x!==k).map(chica).join('')}</div></div>`;parte($('#nota h1'),'palabra')}
 
 /* ---------- Rutas: #inicio #tienda #producto-naranja|limon|mix|arma #que-es #blog #blog-mitos ---------- */
 const leer=()=>{const h=location.hash.slice(1)||'inicio';let m;if((m=h.match(/^producto-(\w+)$/))&&P[m[1]])return{h,v:'producto',k:m[1],n:'tienda'};if((m=h.match(/^blog-(\w+)$/))&&NOTAS[m[1]])return{h,v:'nota',k:m[1],n:'blog'};if(['tienda','que-es','blog'].includes(h))return{h,v:h,n:h};return{h,v:'inicio',n:'inicio'}};
@@ -132,9 +152,25 @@ const campo=()=>{if(!hoy)return;let c=hoy.v==='nota'?'#d9c2fa':'#fff';if(hoy.v==
 let clic=null;const alt={};try{history.scrollRestoration='manual'}catch{}addEventListener('scroll',()=>{if(hoy){alt[hoy.h]=scrollY;campo()}},{passive:true});
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;clic=a.closest('.pr,.des,.dn a')||a;$$('dialog[open]').forEach(d=>d.close());if(a.hash===(location.hash||'#inicio')){clic=null;scrollTo({top:0,behavior:quieto.matches?'instant':'smooth'})}});
 function poner(a,nuevo,foco){hoy=a;viaje++;document.body.dataset.ruta=a.v;$$('[data-v]').forEach(v=>v.hidden=v.dataset.v!==a.v);$$('[data-r]').forEach(l=>l.dataset.r===a.n?l.setAttribute('aria-current','page'):l.removeAttribute('aria-current'));campo();const t=$(`[data-v="${a.v}"]`).dataset.t;if(t)document.title=a.v==='inicio'?'Holy Moly editorial ligera':t+', Holy Moly';if(a.v==='producto'){cual=a.k;cant=1;prod()}if(a.v==='nota')nota(a.k);vigila($(`[data-v="${a.v}"]`));scrollTo({top:nuevo?0:alt[a.h]||0,behavior:'instant'});if(foco)$(`[data-v="${a.v}"] h1`)?.focus({preventScroll:true})}
-function ir(){const a=leer(),o=clic,nuevo=!!clic||!hoy,foco=!!hoy;clic=null;if(!hoy||quieto.matches||!document.startViewTransition)return poner(a,nuevo,foco);
-const c=(a.v==='producto'||a.v==='nota')&&o?.matches?.('.pr,.des,.dn a')?(o.querySelector('.fo')||o):null,q=$('#nota header');if(c){if(q)q.style.viewTransitionName='none';c.style.viewTransitionName='cartel'}
-const t=document.startViewTransition(()=>{if(c)c.style.viewTransitionName='';poner(a,nuevo,foco)});t.finished.finally(()=>{if(c)c.style.viewTransitionName=''});t.ready.catch(()=>{})}
+/* Lo que se mueve al llegar a cada ruta. "e" es la espera: con telón, empieza cuando ya va subiendo */
+const entra=(a,e)=>{if(quieto.matches||a.v==='inicio')return;const v=$(`[data-v="${a.v}"]`),h=v.querySelector('h1'),s=v.querySelector('.cab .ent');if(a.v==='producto'){alza($('#pos b'),e,34);return}alza(h,e,a.v==='nota'?55:a.v==='que-es'?24:42);s?.animate([{transform:'translateY(26px)',opacity:0},{transform:'none',opacity:1}],{duration:700,delay:e+260,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'})};
+/* Telón: un solo panel que sube, tapa, y sigue subiendo. Solo se mueve con transform; la página cambia mientras está tapada */
+const telon=$('#telon'),TEL={inicio:'holy moly',tienda:'tienda','que-es':'qué es',blog:'blog'};let tapando=0;
+async function baraja(a,nuevo,foco){let abre_;cortina=new Promise(r=>abre_=r);const id=++tapando,p=telon.firstElementChild,ez='cubic-bezier(.65,0,.2,1)',vivo=()=>id===tapando;p.textContent=TEL[a.n];delete p.dataset.p;parte(p,'letra');telon.dataset.n=a.n;telon.hidden=false;telon.getAnimations().forEach(x=>x.cancel());alza(p,90,16);
+await telon.animate([{transform:'translateY(115%)'},{transform:'none'}],{duration:340,easing:ez,fill:'both'}).finished.catch(()=>{});if(!vivo())return abre_();
+poner(a,nuevo,foco);entra(a,150);await new Promise(r=>requestAnimationFrame(()=>setTimeout(r,90)));setTimeout(abre_,170);if(!vivo())return;
+await telon.animate([{transform:'none'},{transform:'translateY(-115%)'}],{duration:420,easing:ez,fill:'both'}).finished.catch(()=>{});if(vivo())telon.hidden=true}
+/* Con el gesto de regresar del teléfono, el navegador ya anima: no se anima dos veces */
+let gesto=false;addEventListener('popstate',e=>{gesto=!!e.hasUAVisualTransition});
+function ir(){const a=leer(),o=clic,de=hoy,vuelve=!!o?.matches?.('a.lk')&&(de?.v==='producto'&&a.v==='tienda'||de?.v==='nota'&&a.v==='blog'),nuevo=!hoy||!!o&&!vuelve,foco=!!hoy,ya=gesto;clic=null;gesto=false;
+if(!de||quieto.matches||ya){poner(a,nuevo,foco);if(!ya)entra(a,120);return}
+if(tapando&&!telon.hidden&&!o){tapando++;telon.hidden=true}
+const c=(a.v==='producto'||a.v==='nota')&&o?.matches?.('.pr,.des,.dn a')?(o.querySelector('.fo')||o):null;
+if(o&&!c&&!vuelve)return baraja(a,nuevo,foco);
+if(!document.startViewTransition){poner(a,nuevo,foco);entra(a,0);return}
+const q=$('#nota header');let r=null;if(c){if(q)q.style.viewTransitionName='none';c.style.viewTransitionName='cartel'}
+const t=document.startViewTransition(()=>{if(c)c.style.viewTransitionName='';poner(a,nuevo,foco);if(!c&&(de.v==='producto'||de.v==='nota')&&a.v!==de.v){/* de regreso, el cartel vuelve a su tarjeta si está a la vista */const k=$(`[data-v="${a.v}"] [data-k="${de.v==='nota'?de.h:de.k}"]`),f=k&&(k.querySelector('.fo')||k),b=f?.getBoundingClientRect();if(b&&b.bottom>80&&b.top<innerHeight-40){r=f;f.classList.remove('esp');f.style.viewTransitionName='cartel'}}else entra(a,60)});
+t.finished.finally(()=>{if(c)c.style.viewTransitionName='';if(r)r.style.viewTransitionName=''});t.ready.catch(()=>{})}
 addEventListener('hashchange',ir);
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({car,caja,gente}));
 const ini=d=>{car=d?.car||{};caja=d?.caja||caja;gente=d?.gente??8;$('#gente-n').value=gente;ranuras();pintar();fiesta();ir();vigila($('.foot'));abre()};hot?.ready?hot.ready(ini):ini(hot?.data);
